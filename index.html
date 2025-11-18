@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Contato - WebSolutions Inc.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============================================
+           WEBSOLUTIONS INC. - FORMULÁRIO PREMIUM
+           Design Exclusivo & Moderno
+           ============================================ */
+
+        /* === RESET E BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* === VARIÁVEIS CSS === */
+        :root {
+            /* 🎨 PALETA DE CORES PREMIUM */
+            --color-primary: #2563eb;
+            --color-primary-light: #3b82f6;
+            --color-primary-dark: #1e40af;
+            --color-secondary: #64748b;
+            --color-secondary-light: #94a3b8;
+            --color-accent: #f59e0b;
+            --color-accent-light: #fbbf24;
+            --color-success: #10b981;
+            --color-error: #ef4444;
+            
+            /* Cores neutras premium */
+            --color-bg: #0f172a;
+            --color-surface: #1e293b;
+            --color-surface-light: #334155;
+            --color-text: #f1f5f9;
+            --color-text-light: #cbd5e1;
+            --color-border: #475569;
+            
+            /* Gradientes premium */
+            --gradient-primary: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            --gradient-accent: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            
+            /* Sombras premium */
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.3);
+            --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.3);
+            
+            /* Espaçamentos */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 0.75rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-xxl: 3rem;
+            
+            /* Tipografia */
+            --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            
+            /* Transições */
+            --transition-fast: 0.2s ease;
+            --transition: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Bordas */
+            --border-radius-sm: 8px;
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
+            --border-radius-xl: 24px;
+        }
+
+        /* ======================================
+           📱 BODY E LAYOUT
+           ====================================== */
+        body {
+            font-family: var(--font-family);
+            background: var(--gradient-bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            color: var(--color-text);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Partículas de fundo */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--color-primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+
+        /* ======================================
+           📦 CONTAINER
+           ====================================== */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ======================================
+           📝 FORMULÁRIO PRINCIPAL
+           ====================================== */
+        .contact-form {
+            background: var(--gradient-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-xl);
+            padding: var(--spacing-xxl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de brilho */
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Logo e cabeçalho da empresa */
+        .company-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .company-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .company-logo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            opacity: 0.7;
+            border-radius: 50%;
+            transform: scale(0.8);
+        }
+
+        .company-logo i {
+            font-size: 2rem;
+            color: white;
+            z-index: 1;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .company-name {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: var(--spacing-xs);
+            letter-spacing: -0.5px;
+        }
+
+        .company-tagline {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 3px;
+        }
+
+        /* ======================================
+           📋 FIELDSET
+           ====================================== */
+        fieldset {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-lg);
+            transition: all var(--transition);
+            background: rgba(30, 41, 59, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        fieldset::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        fieldset:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        fieldset:hover::before {
+            opacity: 1;
+        }
+
+        fieldset:focus-within {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        fieldset:focus-within::before {
+            opacity: 1;
+        }
+
+        /* ======================================
+           📌 LEGEND (Títulos dos fieldsets)
+           ====================================== */
+        legend {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-primary-light);
+            padding: 0 var(--spacing-sm);
+            background: var(--color-surface);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        legend i {
+            font-size: 1.1rem;
+        }
+
+        /* ======================================
+           🎯 FORM GROUP (Container de cada campo)
+           ====================================== */
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        /* ======================================
+           🏷️ LABELS
+           ====================================== */
+        label {
+            display: block;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-xs);
+            font-size: 0.95rem;
+            transition: color var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        label i {
+            color: var(--color-primary-light);
+            width: 16px;
+            text-align: center;
+        }
+
+        .form-group:focus-within label {
+            color: var(--color-primary-light);
+        }
+
+        /* ======================================
+           ✏️ INPUTS, SELECT E TEXTAREA
+           ====================================== */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--color-text);
+            background: rgba(30, 41, 59, 0.7);
+            transition: all var(--transition);
+            outline: none;
+        }
+
+        /* Estado hover */
+        input[type="text"]:hover,
+        input[type="email"]:hover,
+        input[type="tel"]:hover,
+        select:hover,
+        textarea:hover {
+            border-color: var(--color-primary-light);
+            background: rgba(30, 41, 59, 0.9);
+        }
+
+        /* Estado focus */
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--color-primary);
+            background: rgba(30, 41, 59, 1);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Estilo do placeholder */
+        input::placeholder,
+        textarea::placeholder {
+            color: var(--color-text-light);
+            opacity: 0.7;
+        }
+
+        /* SELECT customizado */
+        select {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1rem;
+            padding-right: 3rem;
+            appearance: none;
+        }
+
+        /* TEXTAREA */
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* ======================================
+           ☑️ CHECKBOX GROUP
+           ====================================== */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md);
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: var(--border-radius);
+            border: 1px solid transparent;
+            transition: all var(--transition);
+            margin-top: var(--spacing-lg);
+        }
+
+        .checkbox-group:hover {
+            border-color: var(--color-accent);
+            background: rgba(245, 158, 11, 0.05);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+            accent-color: var(--color-primary);
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* ======================================
+           ⚠️ MENSAGENS DE ERRO
+           ====================================== */
+        .error-message {
+            display: none;
+            color: var(--color-error);
+            font-size: 0.875rem;
+            margin-top: var(--spacing-xs);
+            font-weight: 500;
+            animation: shake 0.5s ease-in-out;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .error-message i {
+            font-size: 0.9rem;
+        }
+
+        /* Estado de erro nos campos */
+        input.error,
+        select.error,
+        textarea.error {
+            border-color: var(--color-error);
+            background-color: rgba(239, 68, 68, 0.05);
+        }
+
+        input.error + .error-message,
+        textarea.error + .error-message {
+            display: flex;
+        }
+
+        /* ======================================
+           ✅ MENSAGENS DE SUCESSO
+           ====================================== */
+        .success-message {
+            display: none;
+            background: var(--color-success);
+            color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+            font-weight: 500;
+            animation: slideDown 0.5s ease-out;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* ======================================
+           🎯 FORM ACTIONS (Área dos botões)
+           ====================================== */
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        /* ======================================
+           🔘 BOTÕES
+           ====================================== */
+        button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* BOTÃO PRIMÁRIO (Enviar) */
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Efeito de loading no botão primário */
+        .btn-primary.loading {
+            pointer-events: none;
+            color: transparent;
+        }
+
+        .btn-primary.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* BOTÃO SECUNDÁRIO (Limpar) */
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-text-light);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-accent);
+            color: white;
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+        }
+
+        /* ======================================
+           ✅ ESTADOS DE VALIDAÇÃO
+           ====================================== */
+        /* Campos válidos recebem borda verde */
+        input:valid:not(:placeholder-shown),
+        select:valid:not([value=""]),
+        textarea:valid:not(:placeholder-shown) {
+            border-color: var(--color-success);
+        }
+
+        /* ======================================
+           📱 RESPONSIVIDADE
+           ====================================== */
+
+        /* Tablets */
+        @media (max-width: 768px) {
+            body {
+                padding: var(--spacing-md);
+            }
+            
+            .contact-form {
+                padding: var(--spacing-xl);
+            }
+            
+            fieldset {
+                padding: var(--spacing-lg);
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .company-name {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Smartphones */
+        @media (max-width: 480px) {
+            .contact-form {
+                padding: var(--spacing-lg);
+                border-radius: var(--border-radius-lg);
+            }
+            
+            .company-name {
+                font-size: 1.5rem;
+            }
+            
+            .form-title {
+                font-size: 1.25rem;
+            }
+            
+            fieldset {
+                padding: var(--spacing-md);
+            }
+            
+            .form-group {
+                margin-bottom: var(--spacing-md);
+            }
+        }
+
+        /* ======================================
+           ♿ ACESSIBILIDADE
+           ====================================== */
+
+        /* Respeita preferência de movimento reduzido */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Foco visível para navegação por teclado */
+        *:focus-visible {
+            outline: 3px solid var(--color-accent);
+            outline-offset: 2px;
+        }
+
+        /* ======================================
+           🎉 FIM DO CSS
+           ====================================== */
+    </style>
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- ======================================
+         📝 HTML DO FORMULÁRIO
+         ====================================== -->
+    <div class="container">
+        <form id="contactForm" class="contact-form">
+
+            <!-- Logo e nome da empresa -->
+            <div class="company-header">
+                <div class="company-logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1 class="company-name">WebSolutions Inc.</h1>
+                <p class="company-tagline">Soluções digitais de alta performance</p>
+                <h2 class="form-title">Entre em Contato</h2>
+            </div>
+
+            <!-- Mensagem de sucesso (inicialmente oculta) -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                Sua mensagem foi enviada com sucesso! Entraremos em contato em breve.
+            </div>
+
+            <!-- Informações Pessoais -->
+            <fieldset>
+                <legend><i class="fas fa-user"></i> Informações Pessoais</legend>
+
+                <div class="form-group">
+                    <label for="nome"><i class="fas fa-signature"></i> Nome Completo *</label>
+                    <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+                    <span class="error-message" id="nomeError"><i class="fas fa-exclamation-circle"></i> Por favor, insira seu nome completo</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> E-mail *</label>
+                    <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    <span class="error-message" id="emailError"><i class="fas fa-exclamation-circle"></i> Por favor, insira um e-mail válido</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone"><i class="fas fa-phone"></i> Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+                </div>
+            </fieldset>
+
+            <!-- Mensagem -->
+            <fieldset>
+                <legend><i class="fas fa-comment-dots"></i> Mensagem</legend>
+
+                <div class="form-group">
+                    <label for="assunto"><i class="fas fa-tag"></i> Assunto *</label>
+                    <select id="assunto" name="assunto" required>
+                        <option value="">Selecione um assunto</option>
+                        <option value="orcamento">Orçamento</option>
+                        <option value="duvida">Dúvida</option>
+                        <option value="sugestao">Sugestão</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                    <span class="error-message" id="assuntoError"><i class="fas fa-exclamation-circle"></i> Por favor, selecione um assunto</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem"><i class="fas fa-edit"></i> Mensagem *</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" required placeholder="Descreva sua mensagem..."></textarea>
+                    <span class="error-message" id="mensagemError"><i class="fas fa-exclamation-circle"></i> Por favor, insira sua mensagem</span>
+                </div>
+            </fieldset>
+
+            <!-- Newsletter -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="newsletter" name="newsletter">
+                <label for="newsletter">Desejo receber newsletter com novidades e ofertas</label>
+            </div>
+
+            <!-- Botões -->
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensagem
+                </button>
+                <button type="reset" class="btn-secondary" id="resetBtn">
+                    <i class="fas fa-broom"></i> Limpar
+                </button>
+            </div>
+
+            <!-- Créditos do desenvolvedor -->
+            <div class="developer-credit">
+                Desenvolvido por <strong>Samara Marinho</strong> | Front-end Developer
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        // ======================================
+        // 📝 VALIDAÇÃO E INTERAÇÃO DO FORMULÁRIO
+        // ======================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const successMessage = document.getElementById('successMessage');
+            const particlesContainer = document.getElementById('particles');
+            
+            // Elementos dos campos
+            const nomeInput = document.getElementById('nome');
+            const emailInput = document.getElementById('email');
+            const mensagemInput = document.getElementById('mensagem');
+            const assuntoSelect = document.getElementById('assunto');
+            
+            // Elementos de erro
+            const nomeError = document.getElementById('nomeError');
+            const emailError = document.getElementById('emailError');
+            const assuntoError = document.getElementById('assuntoError');
+            const mensagemError = document.getElementById('mensagemError');
+            
+            // Criar partículas de fundo
+            createParticles();
+            
+            // Função para criar partículas
+            function createParticles() {
+                const colors = ['#2563eb', '#3b82f6', '#f59e0b', '#10b981'];
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Tamanho aleatório
+                    const size = Math.random() * 20 + 5;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    
+                    // Posição aleatória
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.top = `${Math.random() * 100}%`;
+                    
+                    // Cor aleatória
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.background = color;
+                    
+                    // Animação com delay aleatório
+                    particle.style.animationDelay = `${Math.random() * 15}s`;
+                    particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Função para validar e-mail
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            // Função para mostrar erro
+            function showError(input, errorElement, message) {
+                input.classList.add('error');
+                errorElement.textContent = message;
+                errorElement.style.display = 'flex';
+            }
+            
+            // Função para remover erro
+            function removeError(input, errorElement) {
+                input.classList.remove('error');
+                errorElement.style.display = 'none';
+            }
+            
+            // Validação em tempo real
+            nomeInput.addEventListener('blur', function() {
+                if (nomeInput.value.trim().length < 2) {
+                    showError(nomeInput, nomeError, 'Nome deve ter pelo menos 2 caracteres');
+                } else {
+                    removeError(nomeInput, nomeError);
+                }
+            });
+            
+            emailInput.addEventListener('blur', function() {
+                if (!isValidEmail(emailInput.value)) {
+                    showError(emailInput, emailError, 'Por favor, insira um e-mail válido');
+                } else {
+                    removeError(emailInput, emailError);
+                }
+            });
+            
+            mensagemInput.addEventListener('blur', function() {
+                if (mensagemInput.value.trim().length < 10) {
+                    showError(mensagemInput, mensagemError, 'Mensagem deve ter pelo menos 10 caracteres');
+                } else {
+                    removeError(mensagemInput, mensagemError);
+                }
+            });
+            
+            assuntoSelect.addEventListener('change', function() {
+                if (assuntoSelect.value === '') {
+                    assuntoSelect.classList.add('error');
+                    assuntoError.style.display = 'flex';
+                } else {
+                    assuntoSelect.classList.remove('error');
+                    assuntoError.style.display = 'none';
+                }
+            });
+            
+            // Envio do formulário
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validação final antes do envio
+                let isValid = true;
+                
+                if (nomeInput.value.trim().length < 2) {
+                    showError(nomeInput, nomeError, 'Nome deve ter pelo menos 2 caracteres');
+                    isValid = false;
+                }
+                
+                if (!isValidEmail(emailInput.value)) {
+                    showError(emailInput, emailError, 'Por favor, insira um e-mail válido');
+                    isValid = false;
+                }
+                
+                if (assuntoSelect.value === '') {
+                    assuntoSelect.classList.add('error');
+                    assuntoError.style.display = 'flex';
+                    isValid = false;
+                }
+                
+                if (mensagemInput.value.trim().length < 10) {
+                    showError(mensagemInput, mensagemError, 'Mensagem deve ter pelo menos 10 caracteres');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Simulação de envio
+                    submitBtn.classList.add('loading');
+                    
+                    setTimeout(function() {
+                        submitBtn.classList.remove('loading');
+                        successMessage.classList.add('show');
+                        
+                        // Rola a página para mostrar a mensagem de sucesso
+                        successMessage.scrollIntoView({ behavior: 'smooth' });
+                        
+                        // Limpa o formulário após 5 segundos
+                        setTimeout(function() {
+                            form.reset();
+                            successMessage.classList.remove('show');
+                        }, 5000);
+                    }, 2000);
+                }
+            });
+            
+            // Reset do formulário
+            resetBtn.addEventListener('click', function() {
+                // Remove todas as classes de erro
+                const errorElements = form.querySelectorAll('.error');
+                errorElements.forEach(el => el.classList.remove('error'));
+                
+                // Esconde todas as mensagens de erro
+                const errorMessages = form.querySelectorAll('.error-message');
+                errorMessages.forEach(msg => msg.style.display = 'none');
+                
+                // Remove a mensagem de sucesso se estiver visível
+                successMessage.classList.remove('show');
+            });
+        });
+    </script>
+</body>
+</html>
